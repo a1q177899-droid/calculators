@@ -559,6 +559,13 @@
     else if (god === '비견') sScore += 5; else if (god === '겁재') sScore -= 4;
     else if (god === '편인') sScore -= 2;
     sScore += relDay.score * 1.2 + relYear.score * 0.6;
+    // 성별에 따른 인연(배우자) 십성 보정: 남성은 재성, 여성은 관성
+    var spouseGod = (gender === 'F') ? ['정관', '편관'] : ['정재', '편재'];
+    var isSpouseYear = spouseGod.indexOf(god) >= 0;
+    if (isSpouseYear) sScore += 5;
+    var socialText = S.social + (isSpouseYear ? (gender === 'F'
+      ? ' 2027년은 인연(관성)이 들어오는 해라 연애·결혼 이야기가 함께 따라올 수 있어요.'
+      : ' 2027년은 인연(재성)이 들어오는 해라 연애·가정에 좋은 소식이 있을 수 있어요.') : '');
     sScore = clamp(Math.round(sScore), 48, 95);
 
     // 건강운
@@ -674,7 +681,7 @@
         replenish: replenish,
         wealth: { score: wScore, text: S.wealth },
         career: { score: cScore, text: S.career },
-        social: { score: sScore, text: S.social },
+        social: { score: sScore, text: socialText },
         health: { score: hScore, text: S.health },
         goodMonths: goodMonths,
         cautionMonths: cautionMonths,
